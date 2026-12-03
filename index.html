@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEMISTRY — изучай химию</title>
+<style>
+:root{--bg:#0b1020;--panel:#131c32;--panel2:#192641;--text:#eef4ff;--muted:#a9b8d2;--cyan:#5eead4;--violet:#a78bfa;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 85% 0%,#26365e 0,transparent 30%),linear-gradient(145deg,#090e1b,#101a30 60%,#11152a);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline;color:#fff}
+header{padding:22px max(5%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,14,27,.88);backdrop-filter:blur(14px);z-index:5}
+.logo{font-weight:900;letter-spacing:3px;font-size:19px}.logo span{color:var(--cyan)}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}nav a{color:var(--muted)}
+main{max-width:1160px;margin:auto;padding:0 24px}
+.hero{padding:88px 0 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{color:var(--cyan);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:15px 0 22px;letter-spacing:-2px}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:bold;background:linear-gradient(100deg,#26bcae,#6b78ed);color:#07121e}
+.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+.atom{height:300px;display:grid;place-items:center;position:relative}
+.orbit{width:230px;height:230px;border:2px solid rgba(94,234,212,.65);border-radius:50%;position:absolute;transform:rotate(55deg) scaleY(.42)}
+.orbit.two{transform:rotate(-55deg) scaleY(.42);border-color:rgba(167,139,250,.8)}
+.nucleus{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--cyan) 35%,#287b9a);box-shadow:0 0 50px var(--cyan);z-index:1}
+.electron{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--violet);box-shadow:0 0 18px var(--violet);top:35px;left:50%}
+section{padding:48px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+h2{font-size:32px;margin:0 0 6px} .sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:linear-gradient(145deg,rgba(25,38,65,.95),rgba(17,27,47,.95));border:1px solid var(--line);border-radius:18px;padding:23px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.5)}
+.icon{font-size:28px;margin-bottom:10px}.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0 0 15px;color:var(--muted);font-size:14px}
+.card a{font-weight:bold;font-size:14px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feature .card{padding:28px}
+ul.clean{padding-left:19px;color:var(--muted);margin-bottom:0}ul.clean li{margin:7px 0}
+.resources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.resource{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:17px 19px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.resource small{display:block;color:var(--muted);margin-top:3px}
+.quiz{background:linear-gradient(120deg,rgba(94,234,212,.12),rgba(167,139,250,.13));border:1px solid rgba(94,234,212,.25);border-radius:20px;padding:28px}
+.quiz button{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:10px;margin:6px 6px 0 0;cursor:pointer}
+.quiz button:hover{border-color:var(--cyan)}
+#result{color:var(--cyan);font-weight:bold;margin-top:12px;min-height:24px}
+footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:55px}.atom{height:220px}.grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}nav{gap:12px}}
+@media(max-width:560px){header{align-items:flex-start;gap:14px;flex-direction:column}nav{font-size:12px}.grid,.resources{grid-template-columns:1fr}main{padding:0 17px}.hero{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CHEM<span>ISTRY</span></div>
+  <nav><a href="#basics">Основы</a><a href="#table">Таблица</a><a href="#topics">Темы</a><a href="#resources">Ресурсы</a><a href="#quiz">Тест</a></nav>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow">Интерактивный путеводитель</div>
+  <h1>Химия — это <span>интересно.</span></h1>
+  <p class="lead">Изучай вещества, элементы и реакции. Здесь собраны понятные разделы, полезные справочники и ссылки, которые помогут освоить химию шаг за шагом.</p>
+  <div class="actions"><a class="btn" href="#basics">Начать обучение ↓</a><a class="btn secondary" href="#resources">Полезные сайты ↗</a></div>
+ </div>
+ <div class="atom" aria-label="Стилизованная модель атома"><div class="orbit"></div><div class="orbit two"></div><div class="nucleus"></div><div class="electron"></div></div>
+</section>
+
+<section id="basics">
+ <div class="section-head"><div><div class="eyebrow">С чего начать</div><h2>Основы химии</h2><p class="sub">Главные понятия, на которых строится весь предмет.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="icon">⚛️</div><h3>Атомы и молекулы</h3><p>Узнай, из чего состоят вещества, что такое ядро, электроны и химические связи.</p><a href="https://ru.wikipedia.org/wiki/Атом" target="_blank" rel="noopener">Изучить атомы ↗</a></article>
+  <article class="card"><div class="icon">🧪</div><h3>Вещества и смеси</h3><p>Разберись, чем чистые вещества отличаются от смесей и как их разделяют.</p><a href="https://ru.wikipedia.org/wiki/Смесь_(химия)" target="_blank" rel="noopener">Изучить смеси ↗</a></article>
+  <article class="card"><div class="icon">🔬</div><h3>Химические реакции</h3><p>Познакомься с превращениями веществ, реагентами, продуктами и признаками реакций.</p><a href="https://ru.wikipedia.org/wiki/Химическая_реакция" target="_blank" rel="noopener">Изучить реакции ↗</a></article>
+ </div>
+</section>
+
+<section id="table">
+ <div class="section-head"><div><div class="eyebrow">Главный справочник</div><h2>Периодическая таблица</h2><p class="sub">Быстро находи элементы и их свойства.</p></div></div>
+ <div class="feature">
+  <div class="card"><div class="icon">🧩</div><h3>Таблица Менделеева</h3><p>Периодическая система химических элементов — незаменимый инструмент при решении задач и изучении химии.</p><a href="https://ptable.com/?lang=ru" target="_blank" rel="noopener">Открыть интерактивную таблицу ↗</a></div>
+  <div class="card"><div class="icon">📘</div><h3>Как читать таблицу</h3><ul class="clean"><li><b>Порядковый номер</b> — число протонов в ядре.</li><li><b>Символ</b> — краткое обозначение элемента.</li><li><b>Период</b> — горизонтальный ряд.</li><li><b>Группа</b> — вертикальный столбец.</li><li><b>Атомная масса</b> — относительная масса атома.</li></ul></div>
+ </div>
+</section>
+
+<section id="topics">
+ <div class="section-head"><div><div class="eyebrow">Учебные разделы</div><h2>Что изучать дальше</h2><p class="sub">Выбирай тему и переходи к подробным материалам.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="icon">➕</div><h3>Валентность</h3><p>Научись определять, сколько химических связей может образовывать атом.</p><a href="https://ru.wikipedia.org/wiki/Валентность" target="_blank" rel="noopener">Материал по теме ↗</a></article>
+  <article class="card"><div class="icon">🧮</div><h3>Моль и молярная масса</h3><p>Разберись с количеством вещества, постоянной Авогадро и расчётами.</p><a href="https://ru.wikipedia.org/wiki/Моль_(единица_измерения)" target="_blank" rel="noopener">Материал по теме ↗</a></article>
+  <article class="card"><div class="icon">⚖️</div><h3>Уравнения реакций</h3><p>Узнай, как расставлять коэффициенты и соблюдать закон сохранения массы.</p><a href="https://ru.wikipedia.org/wiki/Уравнение_химической_реакции" target="_blank" rel="noopener">Материал по теме ↗</a></article>
+  <article class="card"><div class="icon">💧</div><h3>Кислоты и основания</h3><p>Изучи свойства кислот, оснований, индикаторов и шкалу pH.</p><a href="https://ru.wikipedia.org/wiki/Кислота" target="_blank" rel="noopener">Кислоты ↗</a></article>
+  <article class="card"><div class="icon">🧂</div><h3>Оксиды и соли</h3><p>Научись различать основные классы неорганических соединений.</p><a href="https://ru.wikipedia.org/wiki/Оксиды" target="_blank" rel="noopener">Оксиды ↗</a></article>
+  <article class="card"><div class="icon">🌿</div><h3>Органическая химия</h3><p>Познакомься с углеводородами, спиртами, кислотами и веществами живой природы.</p><a href="https://ru.wikipedia.org/wiki/Органическая_химия" target="_blank" rel="noopener">Материал по теме ↗</a></article>
+ </div>
+</section>
+
+<section id="resources">
+ <div class="section-head"><div><div class="eyebrow">Внешние ссылки</div><h2>Полезные ресурсы</h2><p class="sub">Справочники и обучающие платформы для самостоятельной подготовки.</p></div></div>
+ <div class="resources">
+  <a class="resource" href="https://chemege.ru/" target="_blank" rel="noopener"><span><b>Химия ЕГЭ</b><small>Теория, задания и разборы</small></span><span>↗</span></a>
+  <a class="resource" href="https://foxford.ru/wiki/himiya" target="_blank" rel="noopener"><span><b>Фоксфорд — химия</b><small>Учебные статьи и объяснения</small></span><span>↗</span></a>
+  <a class="resource" href="https://ru.wikipedia.org/wiki/Химия" target="_blank" rel="noopener"><span><b>Химия — энциклопедия</b><small>Общий обзор предмета</small></span><span>↗</span></a>
+  <a class="resource" href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><span><b>PubChem</b><small>База данных химических соединений</small></span><span>↗</span></a>
+  <a class="resource" href="https://www.rsc.org/periodic-table" target="_blank" rel="noopener"><span><b>Royal Society of Chemistry</b><small>Таблица элементов и факты</small></span><span>↗</span></a>
+  <a class="resource" href="https://www.khanacademy.org/science/chemistry" target="_blank" rel="noopener"><span><b>Khan Academy</b><small>Видеоуроки и практика на английском</small></span><span>↗</span></a>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="eyebrow">Проверь себя</div><h2 style="margin:5px 0 18px">Мини-тест</h2>
+ <div class="quiz"><h3 style="margin-top:0">Как называется частица с отрицательным электрическим зарядом?</h3>
+  <button onclick="answer(false)">Протон</button><button onclick="answer(true)">Электрон</button><button onclick="answer(false)">Нейтрон</button>
+  <div id="result"></div>
+ </div>
+</section>
+</main>
+<footer>CHEMISTRY · Учись понимать вещества и реакции<br>Материалы сайта предназначены для обучения. Внешние ссылки ведут на сторонние ресурсы.</footer>
+<script>
+function answer(correct){
+ const result=document.getElementById('result');
+ result.textContent=correct?'Верно! Электрон имеет отрицательный заряд.':'Не совсем. Подсказка: отрицательный заряд у электрона.';
+}
+</script>
+</body>
+</html>
